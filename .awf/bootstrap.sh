@@ -3,7 +3,7 @@
 # Fetch a pinned AWF release, verify it, cache it, and print its binary path.
 set -euo pipefail
 
-AWF_VERSION="${AWF_VERSION:-0.58.1}"
+AWF_VERSION="${AWF_VERSION:-0.64.0}"
 repo="hypnotox/agentic-workflows"
 cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/awf/${AWF_VERSION}"
 binary="${cache_dir}/awf"
@@ -26,8 +26,15 @@ if [ ! -x "$binary" ]; then
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
 
-  curl -fsSL "${base}/${asset}" -o "${tmp}/${asset}"
-  curl -fsSL "${base}/checksums.txt" -o "${tmp}/checksums.txt"
+  download() {
+    if ! curl -fsSL "$1" -o "$2"; then
+      echo "awf bootstrap: could not download $1" >&2
+      echo "awf bootstrap: AWF ${AWF_VERSION} is not cached at ${binary}; check network access and that release v${AWF_VERSION} is published, then retry" >&2
+      exit 1
+    fi
+  }
+  download "${base}/${asset}" "${tmp}/${asset}"
+  download "${base}/checksums.txt" "${tmp}/checksums.txt"
   if command -v sha256sum >/dev/null 2>&1; then
     (cd "$tmp" && grep " ${asset}$" checksums.txt | sha256sum -c - >&2)
   else
