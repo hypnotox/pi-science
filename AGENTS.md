@@ -11,7 +11,7 @@
 
 ## Workflow
 
-This repository uses the AWF workflow skills (also readable as `./awf docs <page>`): at the start of work, run `./awf resolve` for the paths you will change and read every returned topic; load applicable `awf-*` skills as work enters their scope, including `awf-completion` for every change to tracked files, even small fixes. When authoring Markdown under `docs/`, follow `./awf docs knowledge`. The skills require the external [agentic-skills](https://github.com/hypnotox/agentic-skills) package in each agent harness; keep shared methods there rather than duplicating them here.
+This repository uses the AWF workflow skills (or `./awf docs <page>` when native skills are unavailable): at the start of work, run `./awf resolve` for the paths you work on and read every returned topic; load applicable `awf-*` skills as work enters their scope, including `awf-completion` for every change to tracked files, even small fixes. When authoring Markdown under `docs/`, follow `./awf docs knowledge`. The skills require the external [agentic-skills](https://github.com/hypnotox/agentic-skills) package in each agent harness; keep shared methods there rather than duplicating them here.
 
 Use the narrowest relevant test, build, or lint command while editing. Before committing, stage the complete transaction and run `./awf check` and `./scripts/check` manually; this repository does not rely on installed Git hooks. Run the slower release check after AWF render settlement or release-flow changes. Commit completed, verified changes before reporting completion unless instructed otherwise.
 
